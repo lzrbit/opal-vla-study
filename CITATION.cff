@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the report below."
+title: "opal-vla-study: code and analysis for a diagnostic study of an optimizer agent in VLA post-training"
+type: software
+authors:
+  - family-names: Li
+    given-names: Zirui
+  - family-names: Liu
+    given-names: Ziwei
+  - family-names: Lv
+    given-names: Chen
+license: MIT
+repository-code: "https://github.com/lzrbit/opal-vla-study"
+preferred-citation:
+  type: report
+  title: "Can an Optimizer Agent Replace a Learning-Rate Sweep? A Diagnostic Study of Agent-in-the-Loop Optimization for VLA Post-Training"
+  authors:
+    - family-names: Li
+      given-names: Zirui
+    - family-names: Liu
+      given-names: Ziwei
+    - family-names: Lv
+      given-names: Chen
+  institution:
+    name: Nanyang Technological University
+  year: 2026

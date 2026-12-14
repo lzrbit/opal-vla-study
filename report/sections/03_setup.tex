@@ -1,0 +1,103 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Policy, data and fine-tuning}
+
+\textbf{Policy.} We fine-tune \pizf{}~\citep{intelligence2025pi05} from the \texttt{pi05\_base} checkpoint of openpi~\citep{openpi2025}, converted to the LeRobot format~\citep{cadene2024lerobot}. The vision-language model is frozen. LoRA~\citep{hu2022lora} with rank 32, $\alpha$ equal to the rank and no dropout is applied to the attention and feed-forward projections of the action expert; the action input and output projections and the time-embedding projections are trained at full rank. This gives about 16.0M trainable parameters. The policy is trained with its flow-matching loss~\citep{lipman2023flow} on chunks of 10 actions and executes 5 actions before replanning.
+
+\textbf{Fine-tuning recipe.} Every run performs 6,000 updates with batch size 16 and bf16 autocast. The starting optimizer is AdamW~\citep{loshchilov2019adamw} with $\beta = (0.9, 0.95)$, $\epsilon = 10^{-8}$, weight decay 0.01 and global gradient-norm clipping at 1.0. The schedule warms up linearly for 500 updates and then follows a cosine decay to 0.1 times the peak~\citep{loshchilov2017sgdr}. The default peak learning rate is $10^{-4}$.
+
+\textbf{Data.} We use the four LIBERO suites~\citep{liu2023libero}, each with 10 tasks: Spatial, Object, Goal and LIBERO-10 (long-horizon tasks). The converted demonstration sets contain 432, 454, 428 and 379 demonstrations. Two complete demonstrations per task (data seed 0) are held out for validation, so validation frames never come from training trajectories. The validation loss is computed on a fixed set of frames with fixed noise: 256 frames in the code used for Default, Tuned and OPAL, and 2,048 frames in the code used for \info{}. Losses from the two codes are never compared with each other.
+
+\subsection{Compared methods}
+
+\Cref{tab:arms} lists the methods. Two choices deserve comment.
+
+\textbf{The tuned learning rate is chosen once, on one suite.} The selection rule, written down before the runs on the other suites, is the peak learning rate with the lowest final validation loss on Spatial seed 0. The grid was extended twice when the selected peak lay at its upper edge, and ended with six peaks from $5\times10^{-5}$ to $1.6\times10^{-3}$. On this grid, $8\times10^{-4}$ has the lowest final validation loss (0.1986; $4\times10^{-4}$ is close at 0.1995) and also the highest success rate (71.4\%, against 65.0\% at $1.6\times10^{-3}$ and 64.6\% at $4\times10^{-4}$; \cref{app:sweep}). The selection was not fully blind to success: we moved the LIBERO-10 baseline from $4\times10^{-4}$ to $8\times10^{-4}$ after seeing the success rate of the $8\times10^{-4}$ run on Spatial, before its validation loss had entered the selection and before the $1.6\times10^{-3}$ run existed. The rule applied to the final grid selects the same peak. The same peak is used unchanged on Object, Goal and LIBERO-10. It is therefore a cheap, transferred baseline, not an optimum for each suite.
+
+\textbf{OPAL is used as released.} We use the official package (version 0.3.10) without modification and with its default decision schedule, which gave 46--47 decisions per run. The OPAL methods start from the Default recipe. The agent is Claude Opus 5.5 (effort high) on Spatial, Object and LIBERO-10. On Goal it is gpt-6-astra (effort xhigh) through the Codex backend of the package, which is experimental; we enlarged the Codex context window through its configuration file, outside the package, to prevent context compaction during the run. \info{} lost its agent twice on Goal and has no valid result there (\cref{app:interrupted}).
+
+\textbf{What the agent writes.} At each decision the agent reads a report and may rewrite two programs: \texttt{updater.py}, which turns the averaged gradients into parameter updates, and \texttt{analysis.py}, which computes the report for its next decision. Both start as the fixed recipe above. \Cref{fig:programs} follows the \opal{} agent on Spatial seed 1 through the 8 of its 46 decisions that changed a program. That agent split the parameters into four groups with their own rates, raised the peak rate of the LoRA $B$ matrices to $2.5\times10^{-4}$ and shortened the warm-up, halved the rate of the action and time heads (later restoring it for their biases), and cut the LoRA learning rates by half at update 1,850 and every learning rate by another factor of 0.7 at update 2,250. It rewrote its analysis program four times. \Cref{fig:decisions} follows the same run over time.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/programs.pdf}
+  \caption{How one agent rewrote its programs during a run, read from left to right (\opal{}, Spatial seed 1; success rates are for the same seed). (a)~The fixed recipe that every run starts from, as the starting \texttt{updater.py} and \texttt{analysis.py}. (b)~The 8 of 46 decisions that changed a program, in order, each with the update from which the change took effect and the file it changed. (c)~The two programs at the end of the run, summarized line by line from their source; each changed line is tagged with the decisions that wrote it (D$k$: decision $k$). A decision has the same color in (b) and (c), from light (early) to dark (late).}
+  \label{fig:programs}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Methods compared in the study. Every method uses the same model, data, 6,000 updates and evaluation; only the optimizer program differs. Internal run names (M1, M3, B2b) are kept for traceability.}
+\label{tab:arms}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}L{3.6cm}L{8.3cm}L{3.4cm}@{}}
+\toprule
+Method & Optimizer program & Question it answers \\
+\midrule
+\default{} & Fixed cosine schedule, peak $10^{-4}$. & Reference recipe. \\
+\tuned{} & Fixed cosine schedule, peak $8\times10^{-4}$, selected on Spatial seed 0 by final validation loss and transferred unchanged. & What one sweep buys. \\
+\opal{} & Official OPAL 0.3.10, unmodified, started from \default{}. & The method as released. \\
+\info{} & \opal{} plus four additions to what the agent sees (S1--S4, \cref{sec:info}). & Is information missing? \\
+\replay{} & The final learning-rate program of an \info{} run, multiplied by one constant so that its mean learning rate equals \tuned{}'s, replayed without an agent. & Is the gap the magnitude? \\
+\tstart{} & \info{} started from the \tuned{} recipe. & Can the agent add gains once the magnitude is known? \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Further methods reported in the appendix}} \\
+\info{}+Branch (M1, M3) & \info{} plus counterfactual learning-rate branches (\cref{app:branch}). & Do counterfactuals help? \\
++Fact (B2b) & \tstart{}, told that $8\times10^{-4}$ was the best peak of the sweep (LIBERO-10 only). & Does stating the answer help? \\
+Program ablations & Replays of an \opal{} program with single decisions removed (\cref{app:ablation}). & Which decision costs most? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the agent sees: the \info{} additions}
+\label{sec:info}
+
+By default, the agent sees training losses, its own diagnostics and held-out flow-matching losses at irregular times about every 250 updates. \info{} adds four signals. All of them are reported through the package's own logging interface; none prescribes a learning rate or reveals the sweep.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{S1, closed-loop success probes.} The current policy is rolled out on 8 initial states per task (80 episodes) from update 750 and then every 500 updates (LIBERO-10: from 2,000, every 1,000). Probe states are generated separately and rejected if they lie within $10^{-3}$ of any evaluation state, so probes never use evaluation episodes.
+  \item \textbf{S2, more validation data.} The validation set grows from 256 to 2,048 frames drawn from the same held-out demonstrations.
+  \item \textbf{S3, facts.} The prompt explains that the loss drops right after the learning rate is lowered because update noise falls, that this drop need not predict a better final loss or success, that the same caution applies to the success probes, and how constant-then-decay schedules behave. It also explains which modules are pretrained. The full text of S3 and S4 is given in \cref{app:prompts}.
+  \item \textbf{S4, loss of averaged weights.} An exponential moving average of the trainable parameters (time constant 250 updates) is evaluated on the same validation frames at every validation and reported next to the loss of the current weights.
+\end{itemize}
+
+These additions were developed by iterating on Spatial seed 0 and LIBERO-10 seed 0; results on those two seeds, and replays of programs from them, are in-sample and marked with $\dagger$. The code was then frozen and applied to Spatial seeds 1--2 and to Object.
+
+\subsection{Scaled Replay}
+\label{sec:replay-def}
+
+\replay{} separates the magnitude of the learning rate from everything else the agent decided. We take the final optimizer program of an \info{} run, which fixes the learning-rate trajectory of every parameter group, its averaging and its other settings, and multiply all of its learning rates by one constant. Here and below, the \emph{LoRA learning rate} at an update is the highest learning rate among the LoRA parameter groups, since the agents may split the LoRA parameters into several groups. The constant is chosen so that the mean LoRA learning rate over the 6,000 updates equals that of \tuned{}: 1.723, 2.119 and 2.157 on Spatial seeds 0--2, 3.75 on Object and 2.127 on LIBERO-10. The scaled program then runs without an agent. The eight replays reach 0.9997--1.0009 times the mean LoRA learning rate of \tuned{}. On Spatial, each seed replays the \info{} program of the same seed; on Object and LIBERO-10, the seed-0 program is replayed on the new seeds.
+
+\subsection{Evaluation and statistics}
+\label{sec:eval}
+
+The primary endpoint is the closed-loop success rate after 6,000 updates on 50 fixed initial states for each of the 10 tasks, 500 episodes per suite (evaluation seed 1000). All methods use the same initial states, so episodes are paired by task, initial state and training seed. Checkpoints at updates 2,000 and 4,000 are evaluated on 20 states per task. For a single run we report the success rate with a 95\% Wilson interval~\citep{wilson1927}, at most $\pm$4.4 points. For a paired comparison we report the difference in points with a normal-approximation 95\% interval for paired proportions and an exact two-sided sign test on the discordant episodes, which is McNemar's exact test~\citep{mcnemar1947}. When runs are pooled, the episode-level interval is accompanied by a $t$ interval over the per-run differences, which reflects variation across training runs. Re-evaluating three checkpoints, two of them with a different number of parallel environments, moved their success rates by 0.6--2.2 points, none significantly (\cref{app:evalnoise}); differences of that size between single runs are within the noise of the evaluation.
+
+\subsection{Decision rules fixed in advance}
+\label{sec:prereg}
+
+The tests that carry the main conclusions were specified before their results were known, with the comparison, the pooling and the decision threshold written down (\cref{tab:prereg}). The rules were recorded in our working notes, not in a public registry. Other pooled comparisons, such as the five-run gap between \info{} and \tuned{} or the pool of all eight replays, were computed afterwards; we label them as exploratory where they serve as evidence.
+
+\begin{table}[t]
+\centering
+\caption{Tests whose decision rule was written down before their results were known, and their outcomes. Differences are success-rate points against the same-seed \tuned{} run unless stated; $p$: exact sign test on pooled episodes.}
+\label{tab:prereg}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{3.3cm}L{5.8cm}L{4.0cm}L{2.2cm}@{}}
+\toprule
+Test & Rule & Outcome & Verdict \\
+\midrule
+\info{}+Branch (M3), LIBERO-10 s0 & Success $\geq 30\%$. & 28.2\%. & Not met. \\
+\replay{}, 5 runs & Pooled difference $\geq -2$ and not significant $\Rightarrow$ the magnitude is the main cause. Any run significantly above \tuned{} $\Rightarrow$ the agent's other decisions add value. & $-0.2$ points, $p = 0.87$. Object s0: $+5.2$, $p = 0.008$. & Met. Met on Object s0; not replicated (below). \\
+\tstart{}, 3 runs & Pooled difference $\geq -2$ and not significant $\Rightarrow$ no harm. & $-1.1$ points, $p = 0.43$. & Met. \\
+\quad mechanism check & Mean LoRA learning rate $\geq 80\%$ of \tuned{}'s in every run. & Spatial s1: 74\%. & Not met. \\
++Fact (B2b), LIBERO-10 s0 & Against \tuned{}: $\geq -2$ and not significant $\Rightarrow$ no harm; significantly lower $\Rightarrow$ harm. Task 7 back to about 20/50 $\Rightarrow$ the LoRA $A$ and action-input learning rates explain the gap. & $-3.6$, $p = 0.16$ ($+4.4$ vs.\ \tstart{}, $p = 0.059$). Task 7: 12/50. & Inconclusive; task-7 explanation not supported. \\
+Object gains, new seeds & The s0 gains of \tstart{} ($+5.8$) and \replay{} ($+5.2$) replicate if s1 and s2 pooled are significantly above \tuned{}. & \tstart{}: $-1.4$ $[-4.2, +1.4]$, $p = 0.37$; \replay{}: $+0.5$ $[-2.2, +3.2]$, $p = 0.77$. & Not replicated. \\
+LIBERO-10, rule 1 & On task 7, \tuned{} s0 scored 28/50 and every other LIBERO-10 run at most 12/50. \tuned{} s1 on task 7: $\geq 20/50$ $\Rightarrow$ the gap is a property of the recipe; $\leq 14/50$ $\Rightarrow$ s0 was mostly chance. & 15/50. & Inconclusive. \\
+LIBERO-10, rule 2 & \replay{} on the new seed s1: $\geq -2$ and not significant $\Rightarrow$ the gap did not replicate; significantly lower $\Rightarrow$ it did. & $-2.4$ $[-7.0, +2.2]$, $p = 0.35$. & Inconclusive. \\
+\bottomrule
+\end{tabular}
+\end{table}

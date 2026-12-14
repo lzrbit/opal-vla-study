@@ -1,0 +1,111 @@
+\pdfoutput=1
+\pdfsuppressptexinfo=-1
+\PassOptionsToPackage{table}{xcolor}
+\PassOptionsToPackage{capitalise}{cleveref}
+\documentclass[single-column]{fairmeta}
+
+% Packages beyond the class ------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{threeparttable}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt, topsep=2pt, parsep=0pt}
+
+% Takeaway box at the end of each finding --------------------------------------------------
+\definecolor{takeawayrule}{HTML}{1C2B33}
+\definecolor{takeawaybg}{HTML}{F1F4F7}
+\newtcolorbox{takeaway}{enhanced, breakable, colback=takeawaybg, colframe=takeawaybg, boxrule=0pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt, before skip=8pt, after skip=8pt,
+  borderline west={2.2pt}{0pt}{takeawayrule}, fontupper=\small,
+  title={\sffamily\bfseries Takeaway}, coltitle=takeawayrule, colbacktitle=takeawaybg, attach title to upper={\enspace}}
+
+% Method names (keep every mention consistent) ---------------------------------------------
+\newcommand{\opal}{OPAL}
+\newcommand{\default}{Default}
+\newcommand{\tuned}{Tuned}
+\newcommand{\info}{\mbox{OPAL+Info}}
+\newcommand{\replay}{Scaled Replay}
+\newcommand{\tstart}{\mbox{OPAL+Info} (tuned start)}
+\newcommand{\pizf}{$\pi_{0.5}$}
+\newcommand{\pts}{\,pts}
+\pdfstringdefDisableCommands{\def\info{OPAL+Info}\def\tstart{OPAL+Info (tuned start)}\def\pizf{pi0.5}}
+
+% Date, code and data lines under the abstract, each with an icon -----------------------------------
+% Icons: Octicons "calendar" and "mark-github" (GitHub, Inc., MIT license) and the Hugging Face logo
+% (huggingface/brand-assets), converted from SVG to PDF and cropped to the drawing. The commands are robust
+% because the class stores metadata lines with \xdef.
+\NewDocumentCommand{\metaicon}{m}{\makebox[1.45em][l]{\raisebox{-0.17em}{\includegraphics[height=1em]{#1}}}}
+\NewDocumentCommand{\metalink}{m}{\href{https://#1}{#1}}
+% Labels in a box as wide as the widest one, so that the three values start in one column.
+\newlength{\metalabelwidth}
+\AtBeginDocument{\settowidth{\metalabelwidth}{\small{\sffamily\bfseries\metaicon{assets/icon_github.pdf}Code:}\ }}
+\renewcommand\metadataformat[2][]{{\small\makebox[\metalabelwidth][l]{\sffamily\bfseries #1:}#2}}
+
+% First-page header: the report type, top left (page style used only on page 1) ---------------
+\makeatletter
+% Letter-spaced capitals by hand: microtype's \textls cannot letterspace the class's custom sans font.
+\newcommand{\tr@spaced}[1]{\@tfor\tr@c:=#1\do{\tr@c\kern0.16em}\unkern}
+\newcommand{\ps@trfirst}{%
+  \renewcommand{\@oddhead}{{\sffamily\bfseries\small\color{metablue}\tr@spaced{TECHNICAL}\hspace{0.55em}\tr@spaced{REPORT}}\hfil}%
+  \renewcommand{\@evenhead}{\@oddhead}%
+  \renewcommand{\@oddfoot}{\hfil\thepage\hfil}%
+  \renewcommand{\@evenfoot}{\@oddfoot}}
+\makeatother
+
+% Title block ---------------------------------------------------------------------------
+% The class sets the title inside {\huge\sffamily\bfseries ...} with \setstretch{1.618}; \linespread{1} and explicit sizes
+% give a two-level title (question + subtitle) with even line spacing.
+\title{\linespread{1}\fontsize{23}{29}\selectfont Can an Optimizer Agent Replace\\ a Learning-Rate Sweep?\par
+\vspace{6pt}{\fontsize{14.5}{19}\selectfont\mdseries A Diagnostic Study of Agent-in-the-Loop Optimization\\ for VLA Post-Training\par}\vspace{3pt}}
+\hypersetup{pdftitle={Can an Optimizer Agent Replace a Learning-Rate Sweep? A Diagnostic Study of Agent-in-the-Loop Optimization for VLA Post-Training},
+  pdfauthor={Zirui Li, Ziwei Liu, Chen Lv}}
+
+\author[1,\dagger]{Zirui Li}
+\author[1]{Ziwei Liu}
+\author[1]{Chen Lv}
+
+\affiliation[1]{Nanyang Technological University}
+\contribution[\dagger]{Project Lead}
+
+\abstract{
+Agent-in-the-loop optimizers let a coding agent rewrite the optimizer while a model trains, and have been reported to match or improve on fixed recipes not tuned for the target setting when models are trained from scratch. We ask whether this carries over to vision-language-action (VLA) post-training, where runs are short, the model is pretrained, and the goal is closed-loop task success. We fine-tune \pizf{} with LoRA for 6,000 updates on the four LIBERO suites using the official, unmodified OPAL package, and evaluate every run on the same 500 paired episodes per suite.
+Started from a default recipe, OPAL ends 14.8--34.8 points below a learning rate chosen by a single offline sweep on one suite, and giving the agent four additional signals closes the gap only on a seed used to develop them.
+A replay locates the cause in the learning-rate magnitude, which these agents keep too small: scaling their final programs to the tuned magnitude reduces their pooled 12.1-point gap over five runs to 0.2 points.
+Most of the evidence an agent can act on within a run favors a smaller learning rate, including held-out loss until updates 3,100--4,120 of 6,000.
+When the magnitude is supplied, the agent stays close to the tuned schedule ($-1.1$ points in a pooled test fixed in advance) but neither exceeds it nor does better than a fixed replay of an earlier agent's program. LIBERO-10 remains inconclusive.
+Our results suggest that, in short post-training runs, the learning-rate magnitude is better found by an offline sweep than by an optimizer agent in the loop.
+}
+
+\metadata[\metaicon{assets/icon_calendar.pdf}Date]{December 2026}
+\metadata[\metaicon{assets/icon_github.pdf}Code]{\metalink{github.com/lzrbit/opal-vla-study}}
+\metadata[\metaicon{assets/icon_hf.pdf}Data]{\metalink{huggingface.co/datasets/lzrbit/opal-vla-study}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{trfirst}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_setup}
+\input{sections/04_finding1}
+\input{sections/05_finding2}
+\input{sections/06_finding3}
+\input{sections/07_finding4}
+\input{sections/08_discussion}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\beginappendix
+\crefalias{section}{appendix}
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,394 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and
+  Bellemare]{agarwal2021precipice}
+Rishabh Agarwal, Max Schwarzer, Pablo~Samuel Castro, Aaron Courville, and
+  Marc~G. Bellemare.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~34, pages 29304--29320, 2021.
+
+\bibitem[Andrychowicz et~al.(2016)Andrychowicz, Denil, G{\'o}mez, Hoffman,
+  Pfau, Schaul, Shillingford, and de~Freitas]{andrychowicz2016learning}
+Marcin Andrychowicz, Misha Denil, Sergio G{\'o}mez, Matthew~W. Hoffman, David
+  Pfau, Tom Schaul, Brendan Shillingford, and Nando de~Freitas.
+\newblock Learning to learn by gradient descent by gradient descent.
+\newblock In \emph{Advances in Neural Information Processing Systems (NIPS)},
+  volume~29, 2016.
+
+\bibitem[Bai et~al.(2026)Bai, Liang, Teoh, and Sitzmann]{bai2026reactive}
+Xingjian Bai, Jia-Hao Liang, Jayden Teoh, and Vincent Sitzmann.
+\newblock Reactive optimizers.
+\newblock arXiv preprint arXiv:2610.33826, 2026.
+\newblock Code: \url{https://github.com/xingjian-bai/opal}.
+
+\bibitem[Baydin et~al.(2018)Baydin, Cornish, Mart{\'\i}nez~Rubio, Schmidt, and
+  Wood]{baydin2018hypergradient}
+At{\i}l{\i}m~G{\"u}ne{\c{s}} Baydin, Robert Cornish, David Mart{\'\i}nez~Rubio,
+  Mark Schmidt, and Frank Wood.
+\newblock Online learning rate adaptation with hypergradient descent.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Black et~al.(2025{\natexlab{a}})Black, Brown, Darpinian, Dhabalia,
+  Driess, Esmail, Equi, Finn, Fusai, Galliker, et~al.]{intelligence2025pi05}
+Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan
+  Esmail, Michael~Robert Equi, Chelsea Finn, Niccolo Fusai, Manuel~Y. Galliker,
+  et~al.
+\newblock {$\pi_{0.5}$}: a vision-language-action model with open-world
+  generalization.
+\newblock In \emph{Proceedings of the 9th Conference on Robot Learning (CoRL)},
+  volume 305 of \emph{Proceedings of Machine Learning Research}, pages 17--40.
+  PMLR, 2025{\natexlab{a}}.
+
+\bibitem[Black et~al.(2025{\natexlab{b}})Black, Brown, Driess, Esmail, Equi,
+  Finn, Fusai, Groom, Hausman, Ichter, et~al.]{black2024pi0}
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael~Robert Equi,
+  Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et~al.
+\newblock {$\pi_0$}: A vision-language-action flow model for general robot
+  control.
+\newblock In \emph{Proceedings of Robotics: Science and Systems (RSS)}, Los
+  Angeles, CA, USA, 2025{\natexlab{b}}.
+\newblock \doi{10.15607/RSS.2025.XXI.010}.
+
+\bibitem[Cadene et~al.(2024)Cadene, Alibert, Soare, Gallouedec, Zouitine,
+  Palma, Kooijmans, Aractingi, Shukor, Aubakirova, et~al.]{cadene2024lerobot}
+Remi Cadene, Simon Alibert, Alexander Soare, Quentin Gallouedec, Adil Zouitine,
+  Steven Palma, Pepijn Kooijmans, Michel Aractingi, Mustafa Shukor, Dana
+  Aubakirova, et~al.
+\newblock {LeRobot}: State-of-the-art machine learning for real-world robotics
+  in {P}ytorch.
+\newblock \url{https://github.com/huggingface/lerobot}, 2024.
+\newblock GitHub repository.
+
+\bibitem[Chan et~al.(2025)Chan, Chowdhury, Jaffe, Aung, Sherburn, Mays,
+  Starace, Liu, Maksin, Patwardhan, Madry, and Weng]{chan2025mlebench}
+Jun~Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan
+  Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, Aleksander
+  Madry, and Lilian Weng.
+\newblock {MLE}-bench: Evaluating machine learning agents on machine learning
+  engineering.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, pages 50466--50494, 2025.
+
+\bibitem[Choi et~al.(2019)Choi, Shallue, Nado, Lee, Maddison, and
+  Dahl]{choi2019empirical}
+Dami Choi, Christopher~J. Shallue, Zachary Nado, Jaehoon Lee, Chris~J.
+  Maddison, and George~E. Dahl.
+\newblock On empirical comparisons of optimizers for deep learning.
+\newblock arXiv preprint arXiv:1910.05446, 2019.
+
+\bibitem[Dahl et~al.(2023)Dahl, Schneider, Nado, Agarwal, Sastry, Hennig,
+  Medapati, Eschenhagen, Kasimbeg, Suo, et~al.]{dahl2023algoperf}
+George~E. Dahl, Frank Schneider, Zachary Nado, Naman Agarwal,
+  Chandramouli~Shama Sastry, Philipp Hennig, Sourabh Medapati, Runa
+  Eschenhagen, Priya Kasimbeg, Daniel Suo, et~al.
+\newblock Benchmarking neural network training algorithms.
+\newblock arXiv preprint arXiv:2306.07179, 2023.
+
+\bibitem[Daniel et~al.(2016)Daniel, Taylor, and Nowozin]{daniel2016stepsize}
+Christian Daniel, Jonathan Taylor, and Sebastian Nowozin.
+\newblock Learning step size controllers for robust neural network training.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~30, 2016.
+\newblock \doi{10.1609/aaai.v30i1.10187}.
+
+\bibitem[Defazio et~al.(2024)Defazio, Yang, Mehta, Mishchenko, Khaled, and
+  Cutkosky]{defazio2024schedulefree}
+Aaron Defazio, Xingyu~Alice Yang, Harsh Mehta, Konstantin Mishchenko, Ahmed
+  Khaled, and Ashok Cutkosky.
+\newblock The road less scheduled.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, pages 9974--10007, 2024.
+\newblock \doi{10.52202/079017-0320}.
+
+\bibitem[H{\"a}gele et~al.(2024)H{\"a}gele, Bakouch, Kosson, Ben~Allal,
+  Von~Werra, and Jaggi]{hagele2024scaling}
+Alexander H{\"a}gele, Elie Bakouch, Atli Kosson, Loubna Ben~Allal, Leandro
+  Von~Werra, and Martin Jaggi.
+\newblock Scaling laws and compute-optimal training beyond fixed training
+  durations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, pages 76232--76264, 2024.
+\newblock \doi{10.52202/079017-2427}.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018matters}
+Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup,
+  and David Meger.
+\newblock Deep reinforcement learning that matters.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~32, 2018.
+\newblock \doi{10.1609/aaai.v32i1.11694}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Hu et~al.(2024)Hu, Tu, Han, Cui, He, Zhao, Long, Zheng, Fang, Huang,
+  et~al.]{hu2024minicpm}
+Shengding Hu, Yuge Tu, Xu~Han, Ganqu Cui, Chaoqun He, Weilin Zhao, Xiang Long,
+  Zhi Zheng, Yewei Fang, Yuxiang Huang, et~al.
+\newblock {MiniCPM}: Unveiling the potential of small language models with
+  scalable training strategies.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem[Huang et~al.(2026{\natexlab{a}})Huang, Chua, Yan, Fang, Chen, Xu, Li,
+  and Lv]{huang2026agentmot}
+Qihang Huang, Collister Chua, YuJie Yan, Shiyu Fang, Zhan Chen, Haoran Xu,
+  Zirui Li, and Chen Lv.
+\newblock {AgentMoT}: An agentic mixture-of-transformers for end-to-end
+  autonomous driving.
+\newblock arXiv preprint arXiv:2611.30389, 2026{\natexlab{a}}.
+
+\bibitem[Huang et~al.(2026{\natexlab{b}})Huang, Wang, Li, Yan, Liang, Fang,
+  Chua, Chen, and Lv]{huang2026rosedrive}
+Qihang Huang, Zhidong Wang, Zirui Li, YuJie Yan, Jingsong Liang, Shiyu Fang,
+  Collister Chua, Zhan Chen, and Chen Lv.
+\newblock {ROSE-Drive}: Runtime orchestration and system evolution for
+  autonomous driving.
+\newblock arXiv preprint arXiv:2611.30438, 2026{\natexlab{b}}.
+
+\bibitem[Izmailov et~al.(2018)Izmailov, Podoprikhin, Garipov, Vetrov, and
+  Wilson]{izmailov2018swa}
+Pavel Izmailov, Dmitrii Podoprikhin, Timur Garipov, Dmitry Vetrov, and
+  Andrew~Gordon Wilson.
+\newblock Averaging weights leads to wider optima and better generalization.
+\newblock In \emph{Proceedings of the 34th Conference on Uncertainty in
+  Artificial Intelligence (UAI)}, volume R16 of \emph{Proceedings of Machine
+  Learning Research}, pages 875--884. PMLR, 2018.
+
+\bibitem[Jaderberg et~al.(2017)Jaderberg, Dalibard, Osindero, Czarnecki,
+  Donahue, Razavi, Vinyals, Green, Dunning, Simonyan, Fernando, and
+  Kavukcuoglu]{jaderberg2017pbt}
+Max Jaderberg, Valentin Dalibard, Simon Osindero, Wojciech~M. Czarnecki, Jeff
+  Donahue, Ali Razavi, Oriol Vinyals, Tim Green, Iain Dunning, Karen Simonyan,
+  Chrisantha Fernando, and Koray Kavukcuoglu.
+\newblock Population based training of neural networks.
+\newblock arXiv preprint arXiv:1711.09846, 2017.
+
+\bibitem[Jiang et~al.(2025)Jiang, Schmidt, Srikanth, Xu, Kaplan, Jacenko, and
+  Wu]{jiang2025aide}
+Zhengyao Jiang, Dominik Schmidt, Dhruv Srikanth, Dixing Xu, Ian Kaplan, Deniss
+  Jacenko, and Yuxiang Wu.
+\newblock {AIDE}: {AI}-driven exploration in the space of code.
+\newblock arXiv preprint arXiv:2502.13138, 2025.
+
+\bibitem[Kim et~al.(2024)Kim, Pertsch, Karamcheti, Xiao, Balakrishna, Nair,
+  Rafailov, Foster, Sanketi, Vuong, et~al.]{kim2024openvla}
+Moo~Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna,
+  Suraj Nair, Rafael Rafailov, Ethan~P. Foster, Pannag~R. Sanketi, Quan Vuong,
+  et~al.
+\newblock {OpenVLA}: An open-source vision-language-action model.
+\newblock In \emph{Proceedings of the 8th Conference on Robot Learning (CoRL)},
+  volume 270 of \emph{Proceedings of Machine Learning Research}, pages
+  2679--2713. PMLR, 2024.
+
+\bibitem[Kim et~al.(2025)Kim, Finn, and Liang]{kim2025oft}
+Moo~Jin Kim, Chelsea Finn, and Percy Liang.
+\newblock Fine-tuning vision-language-action models: Optimizing speed and
+  success.
+\newblock In \emph{Proceedings of Robotics: Science and Systems (RSS)}, Los
+  Angeles, CA, USA, 2025.
+\newblock \doi{10.15607/RSS.2025.XXI.017}.
+
+\bibitem[Li et~al.(2026{\natexlab{a}})Li, Ma, Liu, Jin, Wang, Yang, Zhao, Shan,
+  Liang, Yu, et~al.]{li2026wmsurvey}
+Zirui Li, Boyu Ma, Haochen Liu, Zhehao Jin, Zhidong Wang, Lei Yang, Xiaocong
+  Zhao, Zitong Shan, Jingsong Liang, Lan Yu, et~al.
+\newblock World models across the embodied loop: A survey from agent-centric
+  prediction to environment-enhanced adaptation.
+\newblock Preprints.org, preprint 202612.1077, version 2, 2026{\natexlab{a}}.
+\newblock \url{https://www.preprints.org/manuscript/202612.1077}.
+
+\bibitem[Li et~al.(2026{\natexlab{b}})Li, Mao, Chen, Hou, Ren, Wu, Huang, Liu,
+  and Lv]{li2026pace}
+Zirui Li, Zhiqi Mao, Kuiyu Chen, Zhi Hou, Yangang Ren, Dongming Wu, Qihang
+  Huang, Ziwei Liu, and Chen Lv.
+\newblock Loss goes down, the robot picks the wrong bowl: Embodied priors make
+  coding agents lifelong robot learners.
+\newblock arXiv preprint arXiv:2612.14682, 2026{\natexlab{b}}.
+
+\bibitem[Li et~al.(2026{\natexlab{c}})Li, Mao, Ren, Huang, Yang, Huang, Chen,
+  and Lv]{li2026continualdrive}
+Zirui Li, Zhiqi Mao, Yangang Ren, Heye Huang, Haohan Yang, Qihang Huang, Zhan
+  Chen, and Chen Lv.
+\newblock {ContinualDrive}: A deployment-anchored, multi-axis benchmark for
+  continual updates of learned driving planners.
+\newblock arXiv preprint arXiv:2611.32529, 2026{\natexlab{c}}.
+
+\bibitem[Li et~al.(2026{\natexlab{d}})Li, Mao, Wu, Huang, Chen, Wang, Shan,
+  Liu, and Lv]{li2026drivesurgeon}
+Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Zhan Chen, Zhidong Wang, Zitong
+  Shan, Ziwei Liu, and Chen Lv.
+\newblock {DriveSurgeon}: {LLM} agents repair autonomous driving policies by
+  weight space editing.
+\newblock arXiv preprint arXiv:2612.16385, 2026{\natexlab{d}}.
+
+\bibitem[Li et~al.(2026{\natexlab{e}})Li, Mao, Wu, Huang, Ren, Ma, Liu, and
+  Lv]{li2026alter}
+Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Yangang Ren, Boyu Ma, Ziwei
+  Liu, and Chen Lv.
+\newblock Learn, then edit: {LLM}-agent weight-space programming for continual
+  {VLA} learning.
+\newblock arXiv preprint arXiv:2612.16706, 2026{\natexlab{e}}.
+
+\bibitem[Li et~al.(2026{\natexlab{f}})Li, Yan, Hou, Tan, Yang, Ren, Liu, and
+  Lv]{li2026geoalign}
+Zirui Li, Yujie Yan, Zhi Hou, Runjia Tan, Lei Yang, Yangang Ren, Ziwei Liu, and
+  Chen Lv.
+\newblock {GeoAlign-WAM}: A {4D} world action model for generalizable and
+  robust robot manipulation using video foundation prior.
+\newblock arXiv preprint arXiv:2612.16256, 2026{\natexlab{f}}.
+
+\bibitem[Li et~al.(2026{\natexlab{g}})Li, Yan, Qian, Ren, Yin, Xu, and
+  Lv]{li2026failpointx}
+Zirui Li, Yujie Yan, Jingxuan Qian, Yangang Ren, Haizhou Yin, Haoran Xu, and
+  Chen Lv.
+\newblock {FailPoint-X}: A policy-matched, failure-anchored benchmark for
+  offline {VLA} post-training from human takeovers.
+\newblock arXiv preprint arXiv:2611.33769, 2026{\natexlab{g}}.
+
+\bibitem[Lipman et~al.(2023)Lipman, Chen, Ben-Hamu, Nickel, and
+  Le]{lipman2023flow}
+Yaron Lipman, Ricky T.~Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
+\newblock Flow matching for generative modeling.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Liu et~al.(2023)Liu, Zhu, Gao, Feng, Liu, Zhu, and
+  Stone]{liu2023libero}
+Bo~Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter
+  Stone.
+\newblock {LIBERO}: Benchmarking knowledge transfer for lifelong robot
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, volume~36, pages 44776--44791, 2023.
+\newblock \doi{10.52202/075280-1939}.
+
+\bibitem[Liu et~al.(2024)Liu, Astorga, Seedat, and van~der
+  Schaar]{liu2024llambo}
+Tennison Liu, Nicol{\'a}s Astorga, Nabeel Seedat, and Mihaela van~der Schaar.
+\newblock Large language models to enhance {B}ayesian optimization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, pages 31252--31284, 2024.
+
+\bibitem[Loshchilov and Hutter(2017)]{loshchilov2017sgdr}
+Ilya Loshchilov and Frank Hutter.
+\newblock {SGDR}: Stochastic gradient descent with warm restarts.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Lu et~al.(2024)Lu, Lu, Lange, Foerster, Clune, and
+  Ha]{lu2024aiscientist}
+Chris Lu, Cong Lu, Robert~Tjarko Lange, Jakob Foerster, Jeff Clune, and David
+  Ha.
+\newblock The {AI Scientist}: Towards fully automated open-ended scientific
+  discovery.
+\newblock arXiv preprint arXiv:2408.06292, 2024.
+
+\bibitem[Mandlekar et~al.(2021)Mandlekar, Xu, Wong, Nasiriany, Wang, Kulkarni,
+  Fei-Fei, Savarese, Zhu, and Mart{\'\i}n-Mart{\'\i}n]{mandlekar2021robomimic}
+Ajay Mandlekar, Danfei Xu, Josiah Wong, Soroush Nasiriany, Chen Wang, Rohun
+  Kulkarni, Li~Fei-Fei, Silvio Savarese, Yuke Zhu, and Roberto
+  Mart{\'\i}n-Mart{\'\i}n.
+\newblock What matters in learning from offline human demonstrations for robot
+  manipulation.
+\newblock In \emph{Proceedings of the 5th Conference on Robot Learning (CoRL)},
+  volume 164 of \emph{Proceedings of Machine Learning Research}, pages
+  1678--1690. PMLR, 2021.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+\newblock \doi{10.1007/BF02295996}.
+
+\bibitem[Metz et~al.(2022)Metz, Harrison, Freeman, Merchant, Beyer, Bradbury,
+  Agrawal, Poole, Mordatch, Roberts, and Sohl-Dickstein]{metz2022velo}
+Luke Metz, James Harrison, C.~Daniel Freeman, Amil Merchant, Lucas Beyer, James
+  Bradbury, Naman Agrawal, Ben Poole, Igor Mordatch, Adam Roberts, and Jascha
+  Sohl-Dickstein.
+\newblock {VeLO}: Training versatile learned optimizers by scaling up.
+\newblock arXiv preprint arXiv:2211.09760, 2022.
+
+\bibitem[{Physical Intelligence}(2025)]{openpi2025}
+{Physical Intelligence}.
+\newblock {openpi}.
+\newblock \url{https://github.com/Physical-Intelligence/openpi}, 2025.
+\newblock GitHub repository.
+
+\bibitem[Polyak and Juditsky(1992)]{polyak1992averaging}
+B.~T. Polyak and A.~B. Juditsky.
+\newblock Acceleration of stochastic approximation by averaging.
+\newblock \emph{SIAM Journal on Control and Optimization}, 30\penalty0
+  (4):\penalty0 838--855, 1992.
+\newblock \doi{10.1137/0330046}.
+
+\bibitem[Sanyal et~al.(2024)Sanyal, Neerkaje, Kaddour, Kumar, and
+  Sanghavi]{sanyal2023lawa}
+Sunny Sanyal, Atula~Tejaswi Neerkaje, Jean Kaddour, Abhishek Kumar, and Sujay
+  Sanghavi.
+\newblock Early weight averaging meets high learning rates for {LLM}
+  pre-training.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem[Schmidt et~al.(2021)Schmidt, Schneider, and
+  Hennig]{schmidt2021descending}
+Robin~M. Schmidt, Frank Schneider, and Philipp Hennig.
+\newblock Descending through a crowded valley -- benchmarking deep learning
+  optimizers.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning (ICML)}, volume 139 of \emph{Proceedings of Machine Learning
+  Research}, pages 9367--9376. PMLR, 2021.
+
+\bibitem[Sivaprasad et~al.(2020)Sivaprasad, Mai, Vogels, Jaggi, and
+  Fleuret]{sivaprasad2020optimizer}
+Prabhu~Teja Sivaprasad, Florian Mai, Thijs Vogels, Martin Jaggi, and
+  Fran{\c{c}}ois Fleuret.
+\newblock Optimizer benchmarking needs to account for hyperparameter tuning.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning (ICML)}, volume 119 of \emph{Proceedings of Machine Learning
+  Research}, pages 9036--9045. PMLR, 2020.
+
+\bibitem[Wilson(1927)]{wilson1927}
+Edwin~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22\penalty0
+  (158):\penalty0 209--212, 1927.
+\newblock \doi{10.1080/01621459.1927.10502953}.
+
+\bibitem[Wu et~al.(2018)Wu, Ren, Liao, and Grosse]{wu2018shorthorizon}
+Yuhuai Wu, Mengye Ren, Renjie Liao, and Roger Grosse.
+\newblock Understanding short-horizon bias in stochastic meta-optimization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Xu et~al.(2017)Xu, Qin, Wang, and Liu]{xu2017rllr}
+Chang Xu, Tao Qin, Gang Wang, and Tie-Yan Liu.
+\newblock Reinforcement learning for learning rate control.
+\newblock arXiv preprint arXiv:1705.11159, 2017.
+
+\bibitem[Zhang et~al.(2023)Zhang, Desai, Bae, Lorraine, and
+  Ba]{zhang2023llmhpo}
+Michael~R. Zhang, Nishkrit Desai, Juhan Bae, Jonathan Lorraine, and Jimmy Ba.
+\newblock Using large language models for hyperparameter optimization.
+\newblock arXiv preprint arXiv:2312.04528, 2023.
+
+\end{thebibliography}

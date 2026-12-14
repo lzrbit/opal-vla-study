@@ -1,0 +1,41 @@
+suite,arm,seed,evaluation,successes,episodes,rate,wilson_lo,wilson_hi
+Spatial,Default,0,e1_spatial_static_s0,161,500,32.2,28.3,36.4
+Spatial,Default,1,e1_spatial_static_s1,202,500,40.4,36.2,44.8
+Spatial,Default,2,e1_spatial_static_s2,183,500,36.6,32.5,40.9
+Spatial,Default,3,e1_spatial_static_s3,209,500,41.8,37.6,46.2
+Spatial,Default,4,e1_spatial_static_s4,162,500,32.4,28.4,36.6
+Spatial,OPAL,0,e1_spatial_opal_s0,228,500,45.6,41.3,50.0
+Spatial,OPAL,1,e1_spatial_opal_s1,207,500,41.4,37.2,45.8
+Spatial,OPAL,2,e1_spatial_opal_s2,287,500,57.4,53.0,61.7
+Spatial,OPAL,3,e1_spatial_opal_s3,180,500,36.0,31.9,40.3
+Spatial,OPAL,4,e1_spatial_opal_s4,231,500,46.2,41.9,50.6
+Spatial,OPAL+Info,0,e1_spatial_opalp_s0_s4,356,500,71.2,67.1,75.0
+Spatial,OPAL+Info,1,e1_spatial_opalp_s1_s4,315,500,63.0,58.7,67.1
+Spatial,OPAL+Info,2,e1_spatial_opalp_s2_s4,282,500,56.4,52.0,60.7
+Spatial,Tuned,0,e1_spatial_lr8e-4_s0,357,500,71.4,67.3,75.2
+Spatial,Tuned,1,e1_spatial_lr8e-4_s1,381,500,76.2,72.3,79.7
+Spatial,Tuned,2,e1_spatial_lr8e-4_s2,361,500,72.2,68.1,75.9
+Spatial,Scaled Replay,0,e1_spatial_prog-s14x-spatial-s0_s0,360,500,72.0,67.9,75.8
+Spatial,Scaled Replay,1,e1_spatial_prog-s14x-spatial-s1_s1,371,500,74.2,70.2,77.8
+Spatial,Scaled Replay,2,e1_spatial_prog-s14x-spatial-s2_s2,369,500,73.8,69.8,77.5
+Spatial,OPAL+Info (tuned start),1,e1_spatial_opalp8x_s1_s4,376,500,75.2,71.2,78.8
+Object,Default,0,e1_object_static_s0,261,500,52.2,47.8,56.5
+Object,OPAL,0,e1_object_opal_s0,322,500,64.4,60.1,68.5
+Object,OPAL+Info,0,e1_object_opalp_s0_s4,330,500,66.0,61.7,70.0
+Object,Tuned,0,e1_object_lr8e-4_s0,400,500,80.0,76.3,83.3
+Object,Tuned,1,e1_object_lr8e-4_s1,402,500,80.4,76.7,83.6
+Object,Tuned,2,e1_object_lr8e-4_s2,414,500,82.8,79.2,85.9
+Object,Scaled Replay,0,e1_object_prog-s14x-object-s0_s0,426,500,85.2,81.8,88.0
+Object,Scaled Replay,1,e1_object_prog-s14x-object-s0_s1,408,500,81.6,78.0,84.8
+Object,Scaled Replay,2,e1_object_prog-s14x-object-s0_s2,413,500,82.6,79.0,85.7
+Object,OPAL+Info (tuned start),0,e1_object_opalp8x_s0_s4,429,500,85.8,82.5,88.6
+Object,OPAL+Info (tuned start),1,e1_object_opalp8x_s1_s4,404,500,80.8,77.1,84.0
+Object,OPAL+Info (tuned start),2,e1_object_opalp8x_s2_s4,398,500,79.6,75.8,82.9
+LIBERO-10,Default,0,e1_10_static_s0,85,500,17.0,14.0,20.5
+LIBERO-10,OPAL,0,e1_10_opal_s0,89,500,17.8,14.7,21.4
+LIBERO-10,OPAL+Info,0,e1_10_opalp_s0,106,500,21.2,17.8,25.0
+LIBERO-10,Tuned,0,e1_10_lr8e-4_s0,193,500,38.6,34.4,42.9
+LIBERO-10,Tuned,1,e1_10_lr8e-4_s1,180,500,36.0,31.9,40.3
+LIBERO-10,Scaled Replay,0,e1_10_prog-s14x-10-s0_s0,161,500,32.2,28.3,36.4
+LIBERO-10,Scaled Replay,1,e1_10_prog-s14x-10-s0_s1,168,500,33.6,29.6,37.9
+LIBERO-10,OPAL+Info (tuned start),0,e1_10_opalp8x_s0_s4,153,500,30.6,26.7,34.8

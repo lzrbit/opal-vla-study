@@ -1,0 +1,27 @@
+--- history/train_394d74b1.py	2026-12-14 12:37:53
++++ v2/src/opal2/train.py	2026-11-27 18:10:19
+@@ -5,6 +5,7 @@
+   --backend keep           opal.wrap(..., backend="keep"): no agent, must reproduce `plain`
+   --backend mailbox:<dir>  opal.wrap(..., backend="mailbox:<dir>"): the agent is served by `opal broker` elsewhere
+   --backend replay:<run>   opal.replay(final program of an earlier OPAL run folder, e.g. runs/x/opal): no agent
++  --backend replay-program:<dir>  opal.replay of one program folder (an edited copy, for ablations): no agent
+ 
+ Resumable: checkpoints hold the LoRA adapter, optimizer and scheduler (or OPAL) state, RNG states and the update count;
+ the data order is a function of (data_seed, sample position), so a resumed run sees the same batches.
+@@ -273,9 +274,13 @@
+             f"frames of {len(val_eps)} held-out demonstrations with fixed noise. Success is measured only after "
+             f"training, in a separate process.")
+         backend = args.backend
+-    if wrapped and backend.startswith("replay:"):
+-        # control arm: an earlier OPAL run's final program as a fixed recipe from update 0, no agent (opal.replay)
+-        program = opal.final_program(backend.split(":", 1)[1])
++    if wrapped and backend.startswith(("replay:", "replay-program:")):
++        # control arm: an earlier OPAL run's final program (replay:<run>/opal) or an edited copy of one
++        # (replay-program:<program dir>) as a fixed recipe from update 0, no agent (opal.replay)
++        kind, where = backend.split(":", 1)
++        program = opal.final_program(where) if kind == "replay" else Path(where)
++        if not (program / "updater.py").exists():
++            raise SystemExit(f"no updater.py in {program}")
+         print(f"[{now()}] replaying {program}", flush=True)
+         opt = opal.replay(str(program), optimizer, policy, total_steps=args.steps, scheduler=scheduler,
+                           run_dir=str(run / "opal"), clip_grad_norm=args.clip, validation=args.val_every)

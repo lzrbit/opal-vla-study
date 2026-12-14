@@ -1,0 +1,41 @@
+group,suite,seed,run,mean_lr,ratio,success,tuned_success,diff
+fixed cosine,spatial,0,e1_spatial_lr5e-5_s0,2.73e-05,0.0625,21.2,71.4,-50.2
+fixed cosine,spatial,0,e1_spatial_static_s0,5.461e-05,0.125,32.2,71.4,-39.2
+fixed cosine,spatial,0,e1_spatial_static2x_s0,0.0001092,0.25,52.2,71.4,-19.2
+fixed cosine,spatial,0,e1_spatial_lr4e-4_s0,0.0002184,0.5,64.6,71.4,-6.8
+fixed cosine,spatial,0,e1_spatial_lr1.6e-3_s0,0.0008737,2,65,71.4,-6.4
+fixed cosine,spatial,1,e1_spatial_static_s1,5.461e-05,0.125,40.4,76.2,-35.8
+fixed cosine,spatial,1,e1_spatial_static2x_s1,0.0001092,0.25,53.4,76.2,-22.8
+fixed cosine,spatial,1,e1_spatial_lr4e-4_s1,0.0002184,0.5,71,76.2,-5.2
+fixed cosine,spatial,2,e1_spatial_static_s2,5.461e-05,0.125,36.6,72.2,-35.6
+fixed cosine,spatial,2,e1_spatial_static2x_s2,0.0001092,0.25,51.4,72.2,-20.8
+fixed cosine,spatial,2,e1_spatial_lr4e-4_s2,0.0002184,0.5,68.6,72.2,-3.6
+fixed cosine,object,0,e1_object_static_s0,5.461e-05,0.125,52.2,80,-27.8
+fixed cosine,l10,0,e1_10_static_s0,5.461e-05,0.125,17,38.6,-21.6
+fixed cosine,goal,0,e1_goal_static_s0,5.461e-05,0.125,55.6,73,-17.4
+OPAL,spatial,0,e1_spatial_opal_s0,0.0001024,0.2345,45.6,71.4,-25.8
+OPAL,spatial,1,e1_spatial_opal_s1,9.354e-05,0.2141,41.4,76.2,-34.8
+OPAL,spatial,2,e1_spatial_opal_s2,0.0002267,0.519,57.4,72.2,-14.8
+OPAL,spatial,0,e1_spatial_opal2x_s0,0.0001482,0.3391,52,71.4,-19.4
+OPAL,spatial,0,e1_spatial_opal4x_s0,0.0001297,0.2968,52.6,71.4,-18.8
+OPAL,object,0,e1_object_opal_s0,0.0001094,0.2504,64.4,80,-15.6
+OPAL,l10,0,e1_10_opal_s0,7.848e-05,0.1797,17.8,38.6,-20.8
+OPAL,goal,0,e1_goal_opal_s0,0.0001049,0.2401,56.4,73,-16.6
+OPAL+Info,spatial,0,e1_spatial_opalp_s0_s4,0.0002535,0.5802,71.2,71.4,-0.2
+OPAL+Info,spatial,1,e1_spatial_opalp_s1_s4,0.0002062,0.472,63,76.2,-13.2
+OPAL+Info,spatial,2,e1_spatial_opalp_s2_s4,0.0002025,0.4636,56.4,72.2,-15.8
+OPAL+Info,object,0,e1_object_opalp_s0_s4,0.0001166,0.2668,66,80,-14
+OPAL+Info,l10,0,e1_10_opalp_s0,0.0002053,0.4699,21.2,38.6,-17.4
+Scaled Replay,spatial,0,e1_spatial_prog-s14x-spatial-s0_s0,0.0004367,0.9997,72,71.4,0.6
+Scaled Replay,spatial,1,e1_spatial_prog-s14x-spatial-s1_s1,0.0004373,1.001,74.2,76.2,-2
+Scaled Replay,spatial,2,e1_spatial_prog-s14x-spatial-s2_s2,0.0004372,1.001,73.8,72.2,1.6
+Scaled Replay,object,0,e1_object_prog-s14x-object-s0_s0,0.0004373,1.001,85.2,80,5.2
+Scaled Replay,object,1,e1_object_prog-s14x-object-s0_s1,0.0004373,1.001,81.6,80.4,1.2
+Scaled Replay,object,2,e1_object_prog-s14x-object-s0_s2,0.0004373,1.001,82.6,82.8,-0.2
+Scaled Replay,l10,0,e1_10_prog-s14x-10-s0_s0,0.0004368,0.9999,32.2,38.6,-6.4
+Scaled Replay,l10,1,e1_10_prog-s14x-10-s0_s1,0.0004368,0.9999,33.6,36,-2.4
+OPAL+Info (tuned start),object,0,e1_object_opalp8x_s0_s4,0.0004165,0.9535,85.8,80,5.8
+OPAL+Info (tuned start),object,1,e1_object_opalp8x_s1_s4,0.0004114,0.9417,80.8,80.4,0.4
+OPAL+Info (tuned start),object,2,e1_object_opalp8x_s2_s4,0.0002168,0.4962,79.6,82.8,-3.2
+OPAL+Info (tuned start),spatial,1,e1_spatial_opalp8x_s1_s4,0.0003229,0.7392,75.2,76.2,-1
+OPAL+Info (tuned start),l10,0,e1_10_opalp8x_s0_s4,0.0004066,0.9307,30.6,38.6,-8

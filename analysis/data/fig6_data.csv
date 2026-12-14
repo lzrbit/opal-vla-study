@@ -1,0 +1,19 @@
+arm,suite,seed,run,mean_lr_rel_tuned,final_lr_rel_tuned,updater_changes,analysis_only_changes,success,tuned_success
+OPAL,Spatial,0,e1_spatial_opal_s0,0.234,0.050,10,2,45.6,71.4
+OPAL,Spatial,1,e1_spatial_opal_s1,0.214,0.109,5,3,41.4,76.2
+OPAL,Spatial,2,e1_spatial_opal_s2,0.519,0.197,7,1,57.4,72.2
+OPAL,Spatial,3,e1_spatial_opal_s3,0.193,0.175,5,2,36.0,
+OPAL,Spatial,4,e1_spatial_opal_s4,0.348,0.037,4,0,46.2,
+OPAL,Object,0,e1_object_opal_s0,0.250,0.092,5,0,64.4,80.0
+OPAL,LIBERO-10,0,e1_10_opal_s0,0.180,0.037,8,1,17.8,38.6
+OPAL,Goal,0,e1_goal_opal_s0,0.240,0.187,9,1,56.4,73.0
+OPAL+Info,Spatial,0,e1_spatial_opalp_s0_s4,0.580,0.125,5,3,71.2,71.4
+OPAL+Info,Spatial,1,e1_spatial_opalp_s1_s4,0.472,0.112,5,1,63.0,76.2
+OPAL+Info,Spatial,2,e1_spatial_opalp_s2_s4,0.464,0.112,6,1,56.4,72.2
+OPAL+Info,Object,0,e1_object_opalp_s0_s4,0.267,0.050,8,2,66.0,80.0
+OPAL+Info,LIBERO-10,0,e1_10_opalp_s0,0.470,0.047,6,1,21.2,38.6
+OPAL+Info (tuned start),Spatial,1,e1_spatial_opalp8x_s1_s4,0.739,0.140,3,2,75.2,76.2
+OPAL+Info (tuned start),Object,0,e1_object_opalp8x_s0_s4,0.954,0.150,6,4,85.8,80.0
+OPAL+Info (tuned start),Object,1,e1_object_opalp8x_s1_s4,0.942,0.500,8,2,80.8,80.4
+OPAL+Info (tuned start),Object,2,e1_object_opalp8x_s2_s4,0.496,0.350,12,3,79.6,82.8
+OPAL+Info (tuned start),LIBERO-10,0,e1_10_opalp8x_s0_s4,0.931,0.200,5,1,30.6,38.6

@@ -1,0 +1,193 @@
+--- history/train_a34b4ea7.py	2026-12-14 12:38:08
++++ v2b/src/opal2/train.py	2026-11-30 15:51:42
+@@ -10,27 +10,16 @@
+ Resumable: checkpoints hold the LoRA adapter, optimizer and scheduler (or OPAL) state, RNG states and the update count;
+ the data order is a function of (data_seed, sample position), so a resumed run sees the same batches.
+ 
+---probe-states <file> (S1, 2026-11-29; off by default): at one validation time in about every --probe-every updates
+-from --probe-start on, a closed-loop success probe (probe.py: fixed episodes in simulation from initial states that
+-are not among the test's) runs with the current parameters, and its success rate is reported with the validation loss
+-as the validation accuracy.
+-
+---facts s3 (S3, 2026-11-30; off by default): two general facts (S3_FACTS) appended to the task description OPAL's
+-agent reads: the short-horizon bias of mid-training learning-rate cuts, and what the action heads are.
+-
+---avg-tau <updates> (S4, 2026-11-30; off by default): an exponential moving average of the trained parameters with
+-this time constant is kept on the card (ParamAverage; the training never reads it). At every validation the loss of the
+-averaged parameters on the same frames with the same noise is measured too (the averaged values are copied into the
+-parameters for that evaluation and the exact values copied back), recorded as avg_val_loss and passed to OPAL with
+-opt.log (shown to the agent in runs with one; S4_FACTS describes it). The average is saved with every checkpoint
+-(param_avg.pt, so a resumed run continues it) and, as an adapter, with every milestone (adapter_avg).
+-
++--probe-states <file> (off by default): at one validation time in about every --probe-every updates from
++--probe-start on, a closed-loop success probe (probe.py: fixed episodes in simulation from initial states that are not
++among the test's) runs with the current parameters, and its success rate is reported with the validation loss as the
++validation accuracy.
++--facts s3, --avg-tau <updates> (off by default): see agent_info.py.
+ --stop-at <update>: stop (not retryable) at this update, after a checkpoint; a later launch without it continues.
+ --val-seed <int>: the validation times come from this seed, not a random one, so that runs without an agent can share
+-them (for paired readings, e.g. C0 2026-11-30); refused with an agent.
++them; refused with an agent.
+ """
+ import argparse
+-import contextlib
+ import hashlib
+ import math
+ import os
+@@ -49,6 +38,7 @@
+ 
+ from . import data as D
+ from . import policy as P
++from .agent_info import S3_FACTS, S4_FACTS, ParamAverage
+ from .common import (BASE_POLICY, EXIT_RETRY, EXIT_STOPPED, append_jsonl, now, seed_everything,
+                      validation_updates, write_json)
+ 
+@@ -107,20 +97,16 @@
+     p.add_argument("--yield-below-mb", type=int, default=3072,
+                    help="checkpoint and exit (retryable) when the card's free memory stays below this")
+     p.add_argument("--max-updates-this-run", type=int, default=0, help="stop (retryable) after this many updates")
+-    # S1 (2026-11-29). Every new argument defaults to None: a resume compares the arguments with the first launch's,
+-    # where an argument that did not exist yet reads as None.
++    # Every argument from here on defaults to None: a resume compares the arguments with the first launch's, where an
++    # argument that did not exist yet reads as None.
+     p.add_argument("--probe-states", default=None, help="closed-loop success probe: initial-state file of "
+                    "`python -m opal2.probe make-states`; its success rate is reported as the validation accuracy")
+     p.add_argument("--probe-per-task", type=int, default=None, help="probe episodes per task (default 8)")
+     p.add_argument("--probe-envs-per-task", type=int, default=None, help="probe environments per task (default 1)")
+     p.add_argument("--probe-start", type=int, default=None, help="first probe after this update (default 750)")
+     p.add_argument("--probe-every", type=int, default=None, help="one probe in about every N updates (default 500)")
+-    # S3 (2026-11-30)
+-    p.add_argument("--facts", default=None, choices=["s3"], help="extra general facts in OPAL's task description "
+-                   "(s3: S3_FACTS)")
+-    # S4 (2026-11-30)
+-    p.add_argument("--avg-tau", type=int, default=None, help="also measure avg_val_loss, the validation loss of an "
+-                   "exponential moving average of the trained parameters with this time constant in updates (e.g. 250)")
++    p.add_argument("--facts", default=None, choices=["s3"], help="extra task facts (agent_info.py)")
++    p.add_argument("--avg-tau", type=int, default=None, help="a measurement in updates (agent_info.py)")
+     p.add_argument("--stop-at", type=int, default=None, help="stop (not retryable) at this update; a later launch "
+                    "without it continues the run")
+     p.add_argument("--val-seed", type=int, default=None, help="draw the validation times from this seed instead of a "
+@@ -129,93 +115,12 @@
+ 
+ 
+ PROBE_DEFAULTS = {"per_task": 8, "envs_per_task": 1, "start": 750, "every": 500}
+-# card memory a probe needs on top of the training: per environment (renderer, outside this process; evaluations:
+-# 15 environments ~8.2 GB, 2026-11-30) and for inference inside this process
++# card memory a probe needs on top of the training: per environment (renderer, outside this process) and for
++# inference inside this process
+ PROBE_MB_PER_ENV = 600
+ PROBE_MB_EXTRA = 1536
+ 
+-# S3 (2026-11-30): general facts for OPAL's task description (--facts s3). The first is a published, general effect
+-# (Wu, Ren, Liao and Grosse, "Understanding Short-Horizon Bias in Stochastic Meta-Optimization", ICLR 2018), with the
+-# loss pattern of constant-then-decay schedules (Hägele et al., "Scaling Laws and Compute-Optimal Training Beyond Fixed
+-# Training Durations", NeurIPS 2024; added the same day after the Libero-10 decision log, where three cuts were each
+-# read as an improvement because the loss dropped right after them); the second describes the model. Neither says how
+-# to set anything, and nothing here comes from this project's own runs (no learning rate, no result of the sweeps or of
+-# the ablations).
+-S3_FACTS = (
+-    " Two general facts. (1) Short-horizon bias (Wu et al., ICLR 2018): lowering the learning rate in the middle of "
+-    "training usually lowers the training and validation loss within a few hundred updates, because the updates "
+-    "become less noisy; that immediate drop does not show that the loss or the success rate after the last update "
+-    "will be better, since a run that keeps a higher learning rate for longer can still end lower once its learning "
+-    "rate is annealed. Readings taken soon after a learning-rate change therefore say little about that change's "
+-    "effect on the final result. This holds for success rates measured during training as well as for losses. "
+-    "Likewise, a loss that stalls at a fixed learning rate and then drops right after a cut is the usual pattern "
+-    "whether or not the cut improves the final result: with a constant learning rate followed by a final decay, the "
+-    "loss improves only slowly during the constant phase and drops sharply during the decay, and such runs end about "
+-    "as well as cosine schedules (Hägele et al., NeurIPS 2024). (2) action_heads are the only trained parameters that "
+-    "act directly on the action "
+-    "chunk and the flow-matching time: action_in_proj maps the noisy action chunk into the action expert, "
+-    "action_out_proj maps the expert's output to the predicted flow, and time_mlp_in and time_mlp_out embed the "
+-    "time; like the rest of the model they come from pretraining on other robots."
+-)
+ 
+-# S4 (2026-11-30): what the agent is told about avg_val_loss (--avg-tau). It describes a measurement and one published,
+-# general fact (Defazio et al., "The Road Less Scheduled", NeurIPS 2024: averaged iterates can replace a decaying
+-# schedule); it says nothing about how to set anything.
+-S4_FACTS = (
+-    " Also measured at every validation, and shown as avg_val_loss: the validation loss, on the same frames with the "
+-    "same noise, of an exponential moving average of the trained parameters (time constant {tau} updates, started from "
+-    "the initial parameters at update 0); it is only measured, the training never uses it. Averaging removes much of "
+-    "the noise of the updates, so this reading is closer to the loss the run would reach if its learning rate were "
+-    "annealed now (averaged iterates can stand in for a decaying schedule: Defazio et al., NeurIPS 2024); it lags the "
+-    "current parameters by about {tau} updates, so it reads higher than the validation loss while that still falls "
+-    "fast."
+-)
+-
+-
+-class ParamAverage:
+-    """S4: an exponential moving average (float32, on the card) of the trained parameters, updated after every update.
+-    The training never reads it: it is copied into the parameters only to measure avg_val_loss or to save it as an
+-    adapter, and the parameters get back their exact values right after (swapped_in)."""
+-
+-    def __init__(self, policy, tau):
+-        named = [(n, p) for n, p in policy.named_parameters() if p.requires_grad]
+-        self.names = [n for n, _ in named]
+-        self.params = [p for _, p in named]
+-        self.tau = int(tau)
+-        with torch.no_grad():
+-            self.avg = [p.detach().float().clone() for p in self.params]
+-
+-    @torch.no_grad()
+-    def update(self):
+-        torch._foreach_lerp_(self.avg, [p.detach().float() for p in self.params], 1.0 / self.tau)
+-
+-    @contextlib.contextmanager
+-    def swapped_in(self):
+-        with torch.no_grad():
+-            saved = [p.detach().clone() for p in self.params]
+-            for p, a in zip(self.params, self.avg):
+-                p.copy_(a)
+-        try:
+-            yield
+-        finally:
+-            with torch.no_grad():
+-                for p, s in zip(self.params, saved):
+-                    p.copy_(s)
+-
+-    def state_dict(self):
+-        return {"tau": self.tau, "avg": {n: a.detach().cpu() for n, a in zip(self.names, self.avg)}}
+-
+-    def load_state_dict(self, state):
+-        avg = state["avg"]
+-        if set(avg) != set(self.names) or int(state["tau"]) != self.tau:
+-            raise SystemExit(f"parameter average: saved tau {state['tau']} / {len(avg)} tensors, this run tau "
+-                             f"{self.tau} / {len(self.names)} tensors (differing names, first 5: "
+-                             f"{sorted(set(avg) ^ set(self.names))[:5]})")
+-        with torch.no_grad():
+-            for n, a in zip(self.names, self.avg):
+-                a.copy_(avg[n])
+-
+-
+ def probe_updates(val_at, steps, start, every):
+     """The validation updates that also run the probe: the first validation after each of start, start + every, ...
+     (so at irregular times, like the validations themselves), never the final update."""
+@@ -238,8 +143,7 @@
+     While `probing` is set (a success probe runs, and its environments' renderers take memory on the card outside
+     this process), it polls every 5 s and a single low reading sets `probe_abort` instead: the probe stops and frees
+     that memory, and only readings taken after the probe count towards a yield, so that the probe's own memory never
+-    makes the training give up its card (smoke test 2026-11-30: a probe next to a 16 GB neighbour left 2.75 GB free
+-    and the run yielded at u79)."""
++    makes the training give up its card."""
+ 
+     def __init__(self, physical, below_mb, period=30):
+         super().__init__(daemon=True)
+@@ -556,13 +460,12 @@
+             watch.probe_abort.clear()
+         interrupted = lambda: stop.is_set() or (watch is not None and (watch.yield_now.is_set()
+                                                                       or watch.probe_abort.is_set()))
+-        # its environments' renderers take GPU memory outside this process (evaluations: 15 environments ~8.2 GB),
+-        # and inference may add a little inside it: wait up to 10 minutes for room, so that neither this job nor a
+-        # neighbour on the card drops below the yield threshold
++        # its environments' renderers take GPU memory outside this process, and inference may add a little inside it:
++        # wait up to 10 minutes for room, so that neither this job nor a neighbour on the card drops below the yield
++        # threshold
+         need = (PROBE_MB_PER_ENV * probe.n_envs + PROBE_MB_EXTRA + args.yield_below_mb) * 2**20
+         # room = the card's free memory plus this process's cached, unused memory (the last update's activations),
+-        # which empty_cache() hands back to the card for the probe (2026-11-30: a probe then needs little more card
+-        # memory than an update, and fits next to a 16 GB neighbour); nothing is handed back while waiting
++        # which empty_cache() hands back to the card for the probe; nothing is handed back while waiting
+         room = lambda: torch.cuda.mem_get_info()[0] + torch.cuda.memory_reserved() - torch.cuda.memory_allocated()
+         waited = 0
+         while room() < need and waited < 600 and not interrupted():

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+env.sh
+*.log
+.DS_Store
+analysis/*.pdf
+analysis/*.png
+report/*.aux
+report/*.log
+report/*.out

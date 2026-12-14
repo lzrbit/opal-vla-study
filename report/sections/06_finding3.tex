@@ -1,0 +1,82 @@
+\section{Finding 3: Mid-Run Evidence Points Away from the Right Magnitude}
+\label{sec:finding3}
+
+\Cref{sec:finding2} showed what the agents get wrong. This section asks why a capable agent, given more signals than the package provides, still keeps the learning rate small. Our answer is that most of the evidence it can act on within one run favors the smaller learning rate until late in training (\cref{fig:mechanism}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/schematics/mechanism.pdf}
+  \caption{Why mid-run evidence favors a small learning rate. (a)~During training, on a common update axis. From the top: the 46 decision points of the \opal{} run on Spatial seed 1 (tall: the 8 that changed a program) and its logged learning rate against \tuned{}'s; the update from which \tuned{}'s validation loss stays below \default{}'s, one tick per suite (seed 0; \cref{fig:signals}a); success of the current weights on Object seed 0, where \opal{}, whose learning rate was less than a fifth of \tuned{}'s by update 2,000, leads \tuned{} at updates 2,000 and 4,000 and trails it at the end (20 initial states per task mid-run, 50 at the end); and 250-update branches from \default{} and \tuned{} on Spatial seed 0 (\cref{tab:branch}; check: $\times 2$ is better than $\times 1$ from \default{}, or worse from \tuned{}; dash: the three multiples lie within 0.001). (b)~Closed-loop success after 6,000 updates, seed 0. Much of the benefit of the large learning rate appears late, after the agent has made most of its decisions.}
+  \label{fig:mechanism}
+\end{figure}
+
+\subsection{Much of the benefit of the magnitude appears late}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/signals.pdf}
+  \caption{Validation loss favors the smaller learning rate until late in the run; mid-run success clearly does so only on Object. Seed 0 of each suite. (a)~Validation loss of \default{} (cosine peak $10^{-4}$) and \tuned{} ($8\times10^{-4}$) with the same data order and 256 validation frames, from update 1,000 (earlier values are far higher). Numbers at the top edge give spikes beyond the axis; dotted lines mark the update from which \tuned{}'s loss stays below \default{}'s. At update 2,000, \tuned{}'s loss is higher on every suite; it falls below \default{}'s for good only between updates 3,100 (LIBERO-10) and 4,120 (Goal). (b)~Success rate of \default{}, \opal{} and \tuned{} at updates 2,000 and 4,000 (20 episodes per task) and 6,000 (50 per task), with 95\% Wilson intervals; markers are offset horizontally.}
+  \label{fig:signals}
+\end{figure}
+
+The tuned run keeps improving until the end. Between updates 4,000 and 6,000, while its learning rate decays, \tuned{} gains 33.0 points of success on Object, 19.0 on Goal, 14.6 on LIBERO-10 and 8.4 on Spatial (\cref{fig:signals}b; mid-run checkpoints use 20 initial states per task instead of 50). When its advantage over \default{} becomes visible depends on the suite and on the signal. In success rate, \tuned{} already leads \default{} by 28.5 points at update 2,000 on Spatial, but trails it on Object ($-3.5$) and LIBERO-10 ($-1.0$) and leads by only 5.0 on Goal; on Object and LIBERO-10, 30\% and 47\% of the final gap appear only after update 4,000. In validation loss, the advantage appears late on all four suites (\cref{sec:valloss}). On most suites, then, an agent that decides during the run has to commit to a magnitude before its benefit is visible. The agent is not unaware of this pattern: S3 states it explicitly. The question is what evidence it can act on.
+
+\subsection{The validation loss favors the smaller learning rate until late}
+\label{sec:valloss}
+
+With the same data order and the same validation frames, the validation loss of \tuned{} is higher than that of \default{} at update 2,000 on every suite, by 0.007--0.017 (\cref{fig:signals}a). It falls below \default{}'s for good only at update 3,100 on LIBERO-10, 3,390 on Spatial, 3,730 on Object and 4,120 on Goal (linear interpolation between about 25 validations per run), and ends 0.004--0.013 lower. From update 600 until these crossings, \tuned{}'s loss is the higher one at 41 of 48 validations, and the seven exceptions are small (at most 0.006). Only before update 600, during and just after warm-up, does the larger learning rate mostly give the lower loss (9 of 11 validations), which is consistent with the agents raising the learning rate early (\cref{sec:finding2}). An idealized agent that could run both complete trajectories in parallel and compare them by validation loss would therefore prefer the small learning rate for most of the first half of the run; an agent that sees only its own trajectory, and must infer from local changes in the loss, has even less to go on.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decisions.pdf}
+  \caption{One \opal{} run, decision by decision (Spatial seed 1). Top: the agent's stated reasons at four of its five changes to the optimizer program, quoted from its replies (shortened where marked by an ellipsis), and what it changed. (a)~Validation loss of the run, of \default{} and of \tuned{} (256 frames); the first validations, before update 400, lie above the plotted range. Short gray ticks at the top mark the 46 decision points; triangles and colored dotted lines mark new optimizer programs (D15 doubled the rate of the head biases), and gray dotted lines new analysis programs only. (b)~Learning rates of the run's two LoRA groups and the LoRA learning rate of \default{} and \tuned{}. (c)~Success rate at update 6,000 over 500 episodes, with 95\% Wilson intervals.}
+  \label{fig:decisions}
+\end{figure}
+
+\Cref{fig:decisions} shows what this evidence looks like from inside one run. At its first decision, the \opal{} agent on Spatial seed 1 read consistent LoRA gradients as a sign that the learning rate was too low and raised it, but only for the LoRA $B$ matrices and only by a factor of 2.5. Its validation loss was then lower than \tuned{}'s at each of its 14 validations up to update 3,673, and higher at all 10 after it. At update 1,850, after two flat validations, the agent halved the LoRA learning rates; the next validation was 0.0125 lower, more than it had predicted, and it cut every learning rate by another factor of 0.7. By the signal it acted on, each cut was a success. The run ended with a validation loss 0.007 above \tuned{}'s and a success rate of 41.4\%, against 76.2\% for \tuned{} and 40.4\% for \default{}.
+
+\subsection{Success probes can reward early annealing}
+
+The success rate of the current weights is a mixed signal. On Object, \opal{} leads \tuned{} at update 2,000 (42.0\% against 22.0\%) and at update 4,000 (55.5\% against 47.0\%), and trails it at the end (64.4\% against 80.0\%); \info{} also leads at update 2,000 (30.5\% against 22.0\%). On Spatial, by contrast, \tuned{} leads from update 2,000, and mid-run success already ranks the methods as at the end; on LIBERO-10 and Goal, \opal{} and \tuned{} are within 3 points of each other at update 2,000 before \tuned{} pulls ahead (\cref{fig:signals}b). Mid-run success thus reveals the final ranking on some suites and reverses it on others.
+
+What the probe tends to reward is lowering the learning rate. Cutting the learning rate reduces the noise in the current weights, which can raise their success rate right away, whether or not the cut is good for the final result. The \info{} agent on Object made this inference explicitly. At decision 8 (update 600), it moved to a constant peak followed by a decay from update 4,000, together with a rule to bring the decay forward whenever the averaged reading was more than 0.01 below the current reading, which it read as a sign that noise dominated. Following its rule, it moved the decay start to 3,500, 3,000 and finally 2,450. In its closing summary, it noted that the probe success had risen from 17.5\% to 46\% and then 65\% after the decay began while the validation loss barely moved, and concluded that it might have been better to decay even earlier. That run ended 14.0 points below \tuned{}.
+
+\subsection{Short counterfactual branches detect too high, too low only early}
+
+\begin{table}[t]
+\centering
+\caption{Counterfactual branch test. From a checkpoint of a fixed schedule, three branches of 250 updates run with the learning rate multiplied by 0.5, 1 and 2, on the same batches and noise; each entry is the validation loss of averaged weights at the end of the branch (2,048 frames; lower is better). The correct direction is known from the sweep: from \default{}, larger multiples are better; from \tuned{}, $\times 2$ is worse. Best multiple in bold.}
+\label{tab:branch}
+\small
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Schedule & Branch point & $\times 0.5$ & $\times 1$ & $\times 2$ & Reading \\
+\midrule
+\default{} & update 500 & 0.2943 & 0.2904 & \textbf{0.2871} & raise: correct \\
+\default{} & update 1,500 & 0.2365 & \textbf{0.2360} & 0.2368 & flat: misses ``too low'' \\
+\default{} & update 3,000 & 0.2192 & 0.2185 & \textbf{0.2185} & flat (0.0007 range) \\
+\tuned{} & update 500 & \textbf{0.2576} & 0.2688 & 1.0015 & $\times 2$ diverges; prefers $\times 0.5$ \\
+\tuned{} & update 1,500 & 0.2242 & \textbf{0.2241} & 0.2328 & $\times 2$ worse: correct \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The obvious remedy for misleading local evidence is a counterfactual: try a different learning rate for a while and compare. We tested whether such counterfactuals reveal the magnitude before giving them to an agent. From checkpoints of \default{} and \tuned{}, we ran three 250-update branches at 0.5, 1 and 2 times the current learning rate and compared them by the validation loss of averaged weights, the most faithful signal we found (\cref{tab:branch}). After the branches, the saved state is restored and the main run continues unaffected.
+
+The branches detect a learning rate that is too high: from \tuned{}, doubling the learning rate diverges at update 500 and is clearly worse at update 1,500. They detect a learning rate that is too low only at update 500, where $\times 2$ beats $\times 1$ by 0.003 and $\times 0.5$ by 0.007; from update 1,500 on, the three multiples of \default{} are within 0.001 of each other. And at update 500, the branches from \tuned{} prefer halving its learning rate, the wrong direction. Larger steps do not help: from \default{} at update 500, a branch at $\times 4$ was marginally better than $\times 2$ (0.2862 against 0.2871), but a branch at $\times 8$, which corresponds to the tuned magnitude, diverged (0.4731, with the training loss peaking at 1.68), and still did so with a 100-update warm-up inside the branch (\cref{app:branch}). An agent that climbs step by step must therefore make several moves, each of which looks risky and none of which looks clearly rewarding.
+
+This asymmetry is an instance of the short-horizon bias described by~\citet{wu2018shorthorizon}. Over a short horizon, the cost of a large learning rate (spikes, noise, divergence) is visible and its benefit is not. The agents in \cref{sec:finding1} that received these branches (M1, M3) raised the learning rate earlier than \info{} but still ended 10.4--14.6 points below \tuned{} on LIBERO-10.
+
+\subsection{Harmless spikes look like danger}
+
+Large learning rates also produce transient spikes that look alarming and turn out to be harmless. \tuned{} on Spatial seed 2 reached a validation loss of 1.09 at update 439, more than three times its value 200 updates later, and still ended at 72.2\%. The fixed $4\times10^{-4}$ run on the same seed spiked to 0.42 at update 624 and ended at 68.6\%; the $1.6\times10^{-3}$ run on seed 0 exceeded a validation loss of 1 four times between updates 900 and 2,100, up to 2.23, and still reached 65.0\%. In the decision logs we read, the agents treated spikes, negative cosines between the gradient and the momentum, fluctuating probe results and gaps between averaged and current readings as signs that the learning rate was too high. For example, the \info{} agent on Spatial seed 2 read a negative gradient--momentum cosine at the peak as oscillation and lowered the learning rate of one LoRA group from $1.5\times10^{-4}$ to $10^{-4}$. We found few readings that the agents took as evidence that the learning rate was too low. We have not counted these systematically; this part of the evidence is qualitative.
+
+\subsection{A faithful signal exists, but not as an online decision rule}
+
+One signal does rank trajectories correctly: the validation loss of averaged weights. We replayed the \tuned{} schedule and the original \opal{} program on LIBERO-10 up to update 4,000 with both readings logged. At all 11 validations from update 507 to 3,779, the averaged-weight loss was lower for \tuned{} (by 0.0019--0.0060), matching the final success rates of 38.6\% against 17.8\%; the current-weight loss ranked them the other way every time. The success rate shows the same effect: at update 4,000 of the \info{} run on Spatial seed 0, the averaged weights succeeded on 53.0\% of the 200 mid-run evaluation episodes, against 45.5\% for the current weights ($p = 0.07$). Averaging approximates annealing~\citep{polyak1992averaging,izmailov2018swa,sanyal2023lawa,hagele2024scaling}, which is why it removes the bias of the current-weight readings.
+
+This signal was given to the agent as S4, and it did not fix the magnitude. A likely reason is that a correct ranking needs two trajectories to rank. An agent inside one run sees one trajectory; to compare magnitudes, it needs counterfactuals, and the only counterfactuals it can afford mid-run are short, which brings back the asymmetry above. Adding information therefore helps on some seeds (S1--S4 on Spatial seeds 0 and 1) without making the agent reliably raise the learning rate (\cref{sec:finding1}).
+
+\begin{takeaway}
+In this regime, most of the evidence an agent can act on within one run favors a smaller learning rate: the validation loss until updates 3,100--4,120 of 6,000, success probes of current weights whenever the learning rate is cut, and short branches after the first few hundred updates. Signals that rank complete trajectories correctly exist, but an agent inside one run has only its own trajectory and short counterfactuals. The agents acted on the local evidence and kept the learning rate small; stating the relevant facts in the prompt (S3) did not change this.
+\end{takeaway}

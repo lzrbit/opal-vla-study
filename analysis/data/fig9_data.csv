@@ -1,0 +1,11 @@
+task,suite,instruction,run,arm,rerun_successes,eval_successes,same_outcome,episodes
+l10:7,LIBERO-10,put both the alphabet soup and the cream cheese box in the basket,e1_10_lr8e-4_s0,tuned,14,18,19,25
+l10:7,LIBERO-10,put both the alphabet soup and the cream cheese box in the basket,e1_10_opal_s0,opal,0,1,24,25
+l10:7,LIBERO-10,put both the alphabet soup and the cream cheese box in the basket,e1_10_static_s0,default,0,1,24,25
+spatial:3,Spatial,pick up the black bowl on the cookie box and place it on the plate,e1_spatial_lr8e-4_s0,tuned,18,22,19,25
+spatial:3,Spatial,pick up the black bowl on the cookie box and place it on the plate,e1_spatial_opal_s0,opal,8,9,18,25
+spatial:3,Spatial,pick up the black bowl on the cookie box and place it on the plate,e1_spatial_static_s0,default,18,13,18,25
+goal:3,Goal,open the top drawer and put the bowl inside,e1_goal_lr8e-4_s0,tuned,13,16,10,25
+goal:3,Goal,open the top drawer and put the bowl inside,e1_goal_opal_s0,opal,7,6,20,25
+object:7,Object,pick up the milk and place it in the basket,e1_object_lr8e-4_s0,tuned,10,13,20,25
+object:7,Object,pick up the milk and place it in the basket,e1_object_opal_s0,opal,10,7,22,25

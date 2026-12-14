@@ -1,0 +1,26 @@
+# The environment of our runs (Python 3.12.3, CUDA 12.8, NVIDIA driver 570, A100 40 GB). Install PyTorch for your CUDA
+# version first (https://pytorch.org), then the rest.
+torch==2.11.0
+torchvision==0.26.0
+lerobot==0.6.1
+transformers==5.5.4
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+datasets==4.8.5
+numpy==2.2.6
+scipy==1.18.1
+pillow==12.3.0
+einops==0.8.2
+draccus==0.11.6
+imageio==2.38.1
+opencv-python-headless==4.13.0.92
+# LIBERO (LeRobot's packaging) and its simulator
+hf-libero==0.1.4
+robosuite==1.4.0
+mujoco==3.8.1
+bddl==1.0.1
+gymnasium==1.4.0
+# the official OPAL package, unmodified (our runs used a copy verified byte-identical to this wheel)
+opal-optimizer==0.3.10
