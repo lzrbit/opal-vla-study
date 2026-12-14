@@ -1,6 +1,6 @@
 # Can an Optimizer Agent Replace a Learning-Rate Sweep?
 
-Code, analysis scripts and the report source of
+Code and analysis scripts of
 
 > **Can an Optimizer Agent Replace a Learning-Rate Sweep? A Diagnostic Study of Agent-in-the-Loop Optimization for VLA Post-Training**<br>
 > Zirui Li, Ziwei Liu, Chen Lv. Nanyang Technological University. Technical report, December 2026.<br>
@@ -60,7 +60,6 @@ not reported. Default and OPAL were also run on Spatial seeds 3 and 4 (Default 4
 | [`code/`](code/README.md) | Training and evaluation code. These are exact copies of the folders that produced the runs; [code/README.md](code/README.md) lists which run came from which folder. |
 | [`broker/`](broker/README.md) | Scripts that served the agent's decisions from a workstation, using `opal broker` with Claude Code or Codex. |
 | [`analysis/`](analysis/README.md) | Scripts for every figure, table and paired statistic in the report, plus the small exported data files they read. |
-| [`report/`](report/) | LaTeX source of the report. |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | How to rerun each experiment, and how run names map to the report. |
 
 ## Data and weights

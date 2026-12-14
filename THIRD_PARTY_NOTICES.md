@@ -1,6 +1,6 @@
 # Third-party components
 
-This repository contains only our own code, scripts and report. It depends on the following projects, which are not
+This repository contains only our own code and scripts. It depends on the following projects, which are not
 redistributed here and keep their own licenses:
 
 | Component | Use | License |
